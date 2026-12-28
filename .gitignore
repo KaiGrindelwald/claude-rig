@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.log
+.venv/
+node_modules/
+dist/
+*.zip
+
+.mcp.json
+
+# eval runs, test caches, generated data
+evals/results/
+.pytest_cache/
+*.duckdb
+*.egg-info/
+build/

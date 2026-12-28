@@ -1,0 +1,103 @@
+{
+ "name": "fact_support_tickets",
+ "description": "Customer support tickets about purchased products, with priority, resolution date and CSAT rating.",
+ "rows": 12509,
+ "columns": [
+  {
+   "name": "ticket_id",
+   "type": "INTEGER",
+   "description": "Ticket key",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "customer_id",
+   "type": "INTEGER",
+   "description": "Customer who opened the ticket",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "product_id",
+   "type": "INTEGER",
+   "description": "Product the ticket is about",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "order_id",
+   "type": "INTEGER",
+   "description": "Order in which the product was bought",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "opened_date",
+   "type": "DATE",
+   "description": "Date the ticket was opened",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "resolved_date",
+   "type": "DATE",
+   "description": "Date resolved; NULL while still open",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "channel",
+   "type": "VARCHAR",
+   "description": "'chat', 'phone' or 'store'",
+   "restricted": false,
+   "sample_values": [
+    "chat",
+    "phone",
+    "store"
+   ]
+  },
+  {
+   "name": "issue_category",
+   "type": "VARCHAR",
+   "description": "'Battery', 'Display', 'Software', 'Connectivity', 'Keyboard' or 'Billing'",
+   "restricted": false,
+   "sample_values": [
+    "Battery",
+    "Billing",
+    "Connectivity",
+    "Display",
+    "Keyboard",
+    "Software"
+   ]
+  },
+  {
+   "name": "priority",
+   "type": "VARCHAR",
+   "description": "'P1' (highest), 'P2' or 'P3'",
+   "restricted": false,
+   "sample_values": [
+    "P1",
+    "P2",
+    "P3"
+   ]
+  },
+  {
+   "name": "csat_score",
+   "type": "INTEGER",
+   "description": "Customer rating 1-5 after resolution; NULL if not rated",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "covered_by_careplus",
+   "type": "BOOLEAN",
+   "description": "True if the order included a CarePlus plan",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "fact_support_tickets.product_id = dim_product.product_id",
+  "fact_support_tickets.customer_id = dim_customer.customer_id"
+ ]
+}

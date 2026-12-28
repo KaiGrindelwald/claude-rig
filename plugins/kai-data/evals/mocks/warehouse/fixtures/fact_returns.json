@@ -1,0 +1,71 @@
+{
+ "name": "fact_returns",
+ "description": "Returned order lines with reason, refund and restocking fee.",
+ "rows": 6262,
+ "columns": [
+  {
+   "name": "return_id",
+   "type": "INTEGER",
+   "description": "Return key",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "order_id",
+   "type": "INTEGER",
+   "description": "Order of the returned line",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "line_number",
+   "type": "INTEGER",
+   "description": "Line of the returned product",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "return_date",
+   "type": "DATE",
+   "description": "Date the return was processed",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "reason",
+   "type": "VARCHAR",
+   "description": "'Defective', 'Changed mind', 'Wrong item' or 'Damaged in transit'",
+   "restricted": false,
+   "sample_values": [
+    "Changed mind",
+    "Damaged in transit",
+    "Defective",
+    "Wrong item"
+   ]
+  },
+  {
+   "name": "quantity_returned",
+   "type": "INTEGER",
+   "description": "Units returned",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "refund_amount_usd",
+   "type": "DOUBLE",
+   "description": "Amount refunded to the customer, after any restocking fee",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "restocking_fee_usd",
+   "type": "DOUBLE",
+   "description": "Restocking fee kept",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "fact_returns.(order_id, line_number) = fact_sales.(order_id, line_number)"
+ ]
+}

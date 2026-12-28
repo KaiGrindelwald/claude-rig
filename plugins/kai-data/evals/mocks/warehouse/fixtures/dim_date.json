@@ -1,0 +1,108 @@
+{
+ "name": "dim_date",
+ "description": "Calendar and fiscal calendar, one row per day. Fiscal year starts 1 October and is named by the year it ends (FY2026 = Oct 2025 to Sep 2026).",
+ "rows": 1461,
+ "columns": [
+  {
+   "name": "date",
+   "type": "DATE",
+   "description": "Calendar date; join to order_date, return_date, opened_date, delivered_date",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "calendar_year",
+   "type": "INTEGER",
+   "description": "Calendar year",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "calendar_quarter",
+   "type": "INTEGER",
+   "description": "Calendar quarter 1-4",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "calendar_month",
+   "type": "INTEGER",
+   "description": "Calendar month 1-12",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "month_name",
+   "type": "VARCHAR",
+   "description": "Month name, e.g. 'December'",
+   "restricted": false,
+   "sample_values": [
+    "April",
+    "August",
+    "December",
+    "February",
+    "January",
+    "July",
+    "June",
+    "March",
+    "May",
+    "November",
+    "October",
+    "September"
+   ]
+  },
+  {
+   "name": "day_of_week",
+   "type": "VARCHAR",
+   "description": "Day name, e.g. 'Saturday'",
+   "restricted": false,
+   "sample_values": [
+    "Friday",
+    "Monday",
+    "Saturday",
+    "Sunday",
+    "Thursday",
+    "Tuesday",
+    "Wednesday"
+   ]
+  },
+  {
+   "name": "is_weekend",
+   "type": "BOOLEAN",
+   "description": "True on Saturday and Sunday",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "fiscal_year",
+   "type": "INTEGER",
+   "description": "Fiscal year number, e.g. 2026 for Oct 2025 - Sep 2026",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "fiscal_quarter",
+   "type": "INTEGER",
+   "description": "Fiscal quarter 1-4; Q1 = Oct-Dec (holiday quarter)",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "fiscal_month",
+   "type": "INTEGER",
+   "description": "Fiscal month 1-12; 1 = October",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "fiscal_period",
+   "type": "VARCHAR",
+   "description": "Label such as 'FY2026-Q1'",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "dim_date.date = fact_sales.order_date"
+ ]
+}

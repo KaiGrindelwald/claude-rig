@@ -1,0 +1,105 @@
+{
+ "name": "fact_sales",
+ "description": "Sales order lines: one row per product line in an order, with quantity, discount, revenue and cost.",
+ "rows": 141256,
+ "columns": [
+  {
+   "name": "order_id",
+   "type": "INTEGER",
+   "description": "Order number; one order can have several lines",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "line_number",
+   "type": "INTEGER",
+   "description": "Line within the order",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "order_date",
+   "type": "DATE",
+   "description": "Date of the order",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "store_id",
+   "type": "INTEGER",
+   "description": "Store that made the sale (online orders use the region's online store)",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "customer_id",
+   "type": "INTEGER",
+   "description": "Customer who placed the order",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "product_id",
+   "type": "INTEGER",
+   "description": "Product sold",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "channel",
+   "type": "VARCHAR",
+   "description": "'store' or 'online'",
+   "restricted": false,
+   "sample_values": [
+    "online",
+    "store"
+   ]
+  },
+  {
+   "name": "quantity",
+   "type": "INTEGER",
+   "description": "Units sold on the line",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "unit_price_usd",
+   "type": "DOUBLE",
+   "description": "List price per unit at the time of sale",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "discount_pct",
+   "type": "DOUBLE",
+   "description": "Discount applied to the whole order as a fraction, e.g. 0.10 = 10%",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "discount_approval_id",
+   "type": "VARCHAR",
+   "description": "Approval reference for discounts above 15%; NULL if none",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "net_amount_usd",
+   "type": "DOUBLE",
+   "description": "Line revenue after discount, before returns",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "cost_amount_usd",
+   "type": "DOUBLE",
+   "description": "Line cost of goods",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "fact_sales.(order_id, line_number) = fact_returns.(order_id, line_number)",
+  "fact_sales.order_id = fact_shipments.order_id"
+ ]
+}

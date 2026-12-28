@@ -1,0 +1,32 @@
+{
+ "name": "dim_region",
+ "description": "Sales regions and their regional heads.",
+ "rows": 3,
+ "columns": [
+  {
+   "name": "region",
+   "type": "VARCHAR",
+   "description": "Region name: 'Americas', 'EMEA' or 'APAC'",
+   "restricted": false,
+   "sample_values": [
+    "APAC",
+    "Americas",
+    "EMEA"
+   ]
+  },
+  {
+   "name": "region_head",
+   "type": "VARCHAR",
+   "description": "Name of the regional head",
+   "restricted": false,
+   "sample_values": [
+    "Ananya Rao",
+    "Lukas Becker",
+    "Maria Alvarez"
+   ]
+  }
+ ],
+ "joins": [
+  "dim_region.region = dim_store.region"
+ ]
+}

@@ -1,0 +1,387 @@
+{
+  "tools": [
+    {
+      "name": "search_papers",
+      "description": "Search arXiv and return matching papers with a short abstract preview.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "Free text, or arXiv field syntax: ti:, au:, abs:, cat:, e.g. 'au:Malkov AND ti:HNSW'",
+            "type": "string"
+          },
+          "max_results": {
+            "default": 10,
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "sort": {
+            "default": "relevance",
+            "description": "Ranking",
+            "enum": [
+              "relevance",
+              "newest",
+              "updated"
+            ],
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Restrict to a category, e.g. cs.LG or cs.CL"
+          },
+          "start": {
+            "default": 0,
+            "description": "Offset for paging",
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "$defs": {
+          "PaperSummary": {
+            "properties": {
+              "arxiv_id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "authors": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "published": {
+                "type": "string"
+              },
+              "primary_category": {
+                "type": "string"
+              },
+              "abstract": {
+                "description": "First 600 characters; get_paper has the full text",
+                "type": "string"
+              },
+              "abs_url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "arxiv_id",
+              "title",
+              "authors",
+              "published",
+              "primary_category",
+              "abstract",
+              "abs_url"
+            ],
+            "title": "PaperSummary",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "total_results": {
+            "type": "integer"
+          },
+          "returned": {
+            "type": "integer"
+          },
+          "papers": {
+            "items": {
+              "$ref": "#/$defs/PaperSummary"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "total_results",
+          "returned",
+          "papers"
+        ],
+        "title": "SearchResults",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_paper",
+      "description": "Full metadata and abstract for one paper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "arxiv_id": {
+            "description": "arXiv id or URL, e.g. 1603.09320 or https://arxiv.org/abs/1603.09320",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arxiv_id"
+        ]
+      },
+      "outputSchema": {
+        "properties": {
+          "arxiv_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "abstract": {
+            "type": "string"
+          },
+          "published": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string"
+          },
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "primary_category": {
+            "type": "string"
+          },
+          "abs_url": {
+            "type": "string"
+          },
+          "pdf_url": {
+            "type": "string"
+          },
+          "doi": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "journal_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "comment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "arxiv_id",
+          "title",
+          "authors",
+          "abstract",
+          "published",
+          "updated",
+          "categories",
+          "primary_category",
+          "abs_url",
+          "pdf_url",
+          "doi",
+          "journal_ref",
+          "comment"
+        ],
+        "title": "PaperDetail",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_bibtex",
+      "description": "A BibTeX @misc entry for the paper (with DOI and journal reference when arXiv has them).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "arxiv_id": {
+            "description": "arXiv id or URL",
+            "type": "string"
+          }
+        },
+        "required": [
+          "arxiv_id"
+        ]
+      },
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "read_paper",
+      "description": "Read a paper's PDF as text. Without a section: the outline (section titles and\nsizes) plus the abstract. With a section: that section's text, paged by max_chars.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "arxiv_id": {
+            "description": "arXiv id or URL",
+            "type": "string"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Section title or prefix, e.g. 'Introduction', '3', 'Results'. Omit for the outline."
+          },
+          "offset": {
+            "default": 0,
+            "description": "Character offset within the section, for long sections",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "max_chars": {
+            "default": 12000,
+            "maximum": 30000,
+            "minimum": 500,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "arxiv_id"
+        ]
+      },
+      "outputSchema": {
+        "$defs": {
+          "OutlineEntry": {
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "chars": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "title",
+              "chars"
+            ],
+            "title": "OutlineEntry",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "arxiv_id": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "integer"
+          },
+          "outline": {
+            "items": {
+              "$ref": "#/$defs/OutlineEntry"
+            },
+            "type": "array"
+          },
+          "section": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Section returned, or None when only the outline was asked for"
+          },
+          "text": {
+            "type": "string"
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "next_offset": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pass as offset to continue this section; None at the end"
+          }
+        },
+        "required": [
+          "arxiv_id",
+          "pages",
+          "outline",
+          "section",
+          "text",
+          "offset",
+          "next_offset"
+        ],
+        "title": "PaperText",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

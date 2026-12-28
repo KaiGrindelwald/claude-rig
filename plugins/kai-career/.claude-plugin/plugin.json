@@ -1,0 +1,11 @@
+{
+  "name": "kai-career",
+  "displayName": "Kai Career",
+  "version": "0.1.0",
+  "description": "Tailor a resume to a job description without inventing anything: requirement-to-evidence mapping, rewritten bullets, an honest gap list, and in-place LaTeX edits.",
+  "author": { "name": "Agyeya Negi", "url": "https://github.com/KaiGrindelwald" },
+  "homepage": "https://github.com/KaiGrindelwald/claude-rig/tree/main/plugins/kai-career",
+  "repository": "https://github.com/KaiGrindelwald/claude-rig",
+  "license": "MIT",
+  "keywords": ["resume", "career", "job-applications", "latex"]
+}

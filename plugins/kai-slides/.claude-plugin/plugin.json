@@ -1,0 +1,11 @@
+{
+  "name": "kai-slides",
+  "displayName": "Kai Slides",
+  "version": "0.1.0",
+  "description": "Make talks and slide decks: outline first, then Marp Markdown (HTML, PDF, PPTX) or Beamer, checked by a slide linter, with an editable PowerPoint/Google Slides export.",
+  "author": { "name": "Agyeya Negi", "url": "https://github.com/KaiGrindelwald" },
+  "homepage": "https://github.com/KaiGrindelwald/claude-rig/tree/main/plugins/kai-slides",
+  "repository": "https://github.com/KaiGrindelwald/claude-rig",
+  "license": "MIT",
+  "keywords": ["slides", "presentations", "marp", "beamer", "pptx", "talks"]
+}

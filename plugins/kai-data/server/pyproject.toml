@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "warehouse-mcp"
+version = "0.1.0"
+description = "MCP server for the warehouse-agent retail warehouse: schema discovery, policy search and guarded read-only SQL."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+  "mcp>=2.4,<3",
+  "warehouse-agent @ git+https://github.com/KaiGrindelwald/warehouse-agent.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+warehouse-mcp = "warehouse_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

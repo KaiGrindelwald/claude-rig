@@ -1,0 +1,92 @@
+{
+ "name": "dim_customer",
+ "description": "Customers with segment, location and loyalty tier.",
+ "rows": 20000,
+ "columns": [
+  {
+   "name": "customer_id",
+   "type": "INTEGER",
+   "description": "Customer key",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "segment",
+   "type": "VARCHAR",
+   "description": "'Consumer', 'Education' or 'Business'",
+   "restricted": false,
+   "sample_values": [
+    "Business",
+    "Consumer",
+    "Education"
+   ]
+  },
+  {
+   "name": "country",
+   "type": "VARCHAR",
+   "description": "Customer country",
+   "restricted": false,
+   "sample_values": [
+    "Australia",
+    "Brazil",
+    "Canada",
+    "France",
+    "Germany",
+    "India",
+    "Japan",
+    "Mexico",
+    "Singapore",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "name": "region",
+   "type": "VARCHAR",
+   "description": "Customer region",
+   "restricted": false,
+   "sample_values": [
+    "APAC",
+    "Americas",
+    "EMEA"
+   ]
+  },
+  {
+   "name": "signup_date",
+   "type": "DATE",
+   "description": "Date the customer account was created",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "loyalty_tier",
+   "type": "VARCHAR",
+   "description": "'None', 'Silver', 'Gold' or 'Platinum'",
+   "restricted": false,
+   "sample_values": [
+    "Gold",
+    "None",
+    "Platinum",
+    "Silver"
+   ]
+  },
+  {
+   "name": "email",
+   "type": "VARCHAR",
+   "description": "Email address (restricted PII)",
+   "restricted": true,
+   "sample_values": null
+  },
+  {
+   "name": "phone",
+   "type": "VARCHAR",
+   "description": "Phone number (restricted PII)",
+   "restricted": true,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "dim_customer.customer_id = fact_sales.customer_id"
+ ]
+}

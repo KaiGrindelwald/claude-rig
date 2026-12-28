@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query: search_query=all:hnsw</title>
+  <opensearch:totalResults>137</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>2</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/1603.09320v4</id>
+    <updated>2018-08-14T16:45:32Z</updated>
+    <published>2016-03-30T16:24:41Z</published>
+    <title>Efficient and robust approximate nearest neighbor search using
+  Hierarchical Navigable Small World graphs</title>
+    <summary>  We present a new approach for the approximate K-nearest neighbor search based
+on navigable small world graphs with controllable hierarchy (Hierarchical NSW,
+HNSW). The proposed solution is fully graph-based, without any need for
+additional search structures.
+</summary>
+    <author><name>Yu. A. Malkov</name></author>
+    <author><name>D. A. Yashunin</name></author>
+    <arxiv:doi>10.1109/TPAMI.2018.2889473</arxiv:doi>
+    <arxiv:comment>13 pages, 15 figures</arxiv:comment>
+    <link href="http://arxiv.org/abs/1603.09320v4" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/1603.09320v4" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/hep-th/9901001v2</id>
+    <updated>1999-01-05T00:00:00Z</updated>
+    <published>1999-01-01T00:00:00Z</published>
+    <title>An old-style identifier</title>
+    <summary>Fixture entry with an old-style id and {braces} in it.</summary>
+    <author><name>A. N. Other</name></author>
+    <link title="pdf" href="http://arxiv.org/pdf/hep-th/9901001v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

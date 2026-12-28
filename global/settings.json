@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(ls *)",
+      "Bash(pytest *)",
+      "Bash(python -m pytest *)",
+      "Bash(ruff *)",
+      "Bash(npm run *)",
+      "Bash(npx vitest *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "PowerShell(git log *)",
+      "WebSearch",
+      "mcp__plugin_kai-core_context7__*"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git commit *)",
+      "PowerShell(git push *)",
+      "PowerShell(git commit *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(**/.env)",
+      "Read(~/.ssh/**)",
+      "Read(~/.kaggle/kaggle.json)",
+      "Edit(./.env)",
+      "Edit(**/.env)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python \"__CLAUDE_HOME__/statusline.py\""
+  },
+  "enabledPlugins": {
+    "kai-core@kai-rig": true
+  },
+  "cleanupPeriodDays": 60
+}

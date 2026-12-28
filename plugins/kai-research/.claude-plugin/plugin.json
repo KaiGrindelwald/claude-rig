@@ -1,0 +1,19 @@
+{
+  "name": "kai-research",
+  "displayName": "Kai Research",
+  "version": "0.1.0",
+  "description": "Read arXiv papers from Claude Code: an MCP server for search, metadata, BibTeX and section-level PDF reading, plus a paper-triage skill.",
+  "author": { "name": "Agyeya Negi", "url": "https://github.com/KaiGrindelwald" },
+  "homepage": "https://github.com/KaiGrindelwald/claude-rig/tree/main/plugins/kai-research",
+  "repository": "https://github.com/KaiGrindelwald/claude-rig",
+  "license": "MIT",
+  "keywords": ["mcp", "arxiv", "research", "papers", "bibtex"],
+  "network": { "hosts": ["export.arxiv.org", "arxiv.org", "pypi.org", "files.pythonhosted.org"] },
+  "mcpServers": {
+    "research": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--from", "${CLAUDE_PLUGIN_ROOT}/server", "research-mcp"],
+      "env": { "RESEARCH_MCP_CACHE": "${CLAUDE_PLUGIN_DATA}/papers" }
+    }
+  }
+}

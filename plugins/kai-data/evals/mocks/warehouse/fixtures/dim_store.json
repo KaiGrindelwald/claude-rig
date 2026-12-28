@@ -1,0 +1,87 @@
+{
+ "name": "dim_store",
+ "description": "Stores: physical stores (flagship or mall) and one online store per region.",
+ "rows": 27,
+ "columns": [
+  {
+   "name": "store_id",
+   "type": "INTEGER",
+   "description": "Store key",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "store_name",
+   "type": "VARCHAR",
+   "description": "Store name, e.g. 'Lumen Hyderabad Flagship' or 'Lumen Online APAC'",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "store_type",
+   "type": "VARCHAR",
+   "description": "'flagship', 'mall' or 'online'",
+   "restricted": false,
+   "sample_values": [
+    "flagship",
+    "mall",
+    "online"
+   ]
+  },
+  {
+   "name": "city",
+   "type": "VARCHAR",
+   "description": "City; NULL for online stores",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "country",
+   "type": "VARCHAR",
+   "description": "Country; NULL for online stores",
+   "restricted": false,
+   "sample_values": [
+    "Australia",
+    "Brazil",
+    "Canada",
+    "France",
+    "Germany",
+    "India",
+    "Japan",
+    "Mexico",
+    "Singapore",
+    "United Arab Emirates",
+    "United Kingdom",
+    "United States"
+   ]
+  },
+  {
+   "name": "region",
+   "type": "VARCHAR",
+   "description": "Region of the store: 'Americas', 'EMEA', 'APAC'",
+   "restricted": false,
+   "sample_values": [
+    "APAC",
+    "Americas",
+    "EMEA"
+   ]
+  },
+  {
+   "name": "opened_date",
+   "type": "DATE",
+   "description": "Date the store opened",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "square_feet",
+   "type": "INTEGER",
+   "description": "Floor area; NULL for online stores",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "dim_store.store_id = fact_sales.store_id"
+ ]
+}

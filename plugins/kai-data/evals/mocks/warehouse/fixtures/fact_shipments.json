@@ -1,0 +1,49 @@
+{
+ "name": "fact_shipments",
+ "description": "Deliveries of online orders: carrier, ship date and delivery date.",
+ "rows": 40075,
+ "columns": [
+  {
+   "name": "shipment_id",
+   "type": "INTEGER",
+   "description": "Shipment key",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "order_id",
+   "type": "INTEGER",
+   "description": "Online order shipped",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "carrier",
+   "type": "VARCHAR",
+   "description": "'SwiftShip', 'GlobalPost' or 'AeroCargo'",
+   "restricted": false,
+   "sample_values": [
+    "AeroCargo",
+    "GlobalPost",
+    "SwiftShip"
+   ]
+  },
+  {
+   "name": "ship_date",
+   "type": "DATE",
+   "description": "Date the order left the warehouse",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "delivered_date",
+   "type": "DATE",
+   "description": "Date the customer received it",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "fact_shipments.order_id = fact_sales.order_id"
+ ]
+}

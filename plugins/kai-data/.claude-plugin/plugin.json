@@ -1,0 +1,22 @@
+{
+  "name": "kai-data",
+  "displayName": "Kai Data",
+  "version": "0.1.0",
+  "description": "Guarded, read-only analytics over the Lumen retail warehouse: an MCP server (schema discovery, policy search, SQL behind an AST guard) and an analyst skill.",
+  "author": { "name": "Agyeya Negi", "url": "https://github.com/KaiGrindelwald" },
+  "homepage": "https://github.com/KaiGrindelwald/claude-rig/tree/main/plugins/kai-data",
+  "repository": "https://github.com/KaiGrindelwald/claude-rig",
+  "license": "MIT",
+  "keywords": ["mcp", "sql", "analytics", "duckdb", "guardrails"],
+  "network": { "hosts": ["github.com", "pypi.org", "files.pythonhosted.org"] },
+  "mcpServers": {
+    "warehouse": {
+      "command": "uvx",
+      "args": ["--python", "3.12", "--from", "${CLAUDE_PLUGIN_ROOT}/server", "warehouse-mcp"],
+      "env": {
+        "WAREHOUSE_DB": "${CLAUDE_PLUGIN_DATA}/warehouse.duckdb",
+        "WAREHOUSE_MCP_AUDIT": "${CLAUDE_PLUGIN_DATA}/audit.jsonl"
+      }
+    }
+  }
+}

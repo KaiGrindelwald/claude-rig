@@ -1,0 +1,341 @@
+{
+  "tools": [
+    {
+      "name": "list_tables",
+      "description": "List every table in the warehouse with its description and row count.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "outputSchema": {
+        "$defs": {
+          "TableSummary": {
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "rows": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "rows"
+            ],
+            "title": "TableSummary",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "tables": {
+            "items": {
+              "$ref": "#/$defs/TableSummary"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "tables"
+        ],
+        "title": "TableList",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "describe_table",
+      "description": "Columns of one table with types, meanings, join paths and sample values of\nlow-cardinality text columns. Restricted (PII) columns are listed but cannot be queried.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "description": "Table name, e.g. fact_sales",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table"
+        ]
+      },
+      "outputSchema": {
+        "$defs": {
+          "ColumnInfo": {
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "restricted": {
+                "description": "PII: blocked by the guard, not selectable",
+                "type": "boolean"
+              },
+              "sample_values": {
+                "anyOf": [
+                  {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null
+              }
+            },
+            "required": [
+              "name",
+              "type",
+              "description",
+              "restricted"
+            ],
+            "title": "ColumnInfo",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "rows": {
+            "type": "integer"
+          },
+          "columns": {
+            "items": {
+              "$ref": "#/$defs/ColumnInfo"
+            },
+            "type": "array"
+          },
+          "joins": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "rows",
+          "columns",
+          "joins"
+        ],
+        "title": "TableDetail",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_tables",
+      "description": "Rank the tables a question needs (BM25 + vector search over table descriptions,\nfused with reciprocal rank fusion), then add the tables required to join them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "description": "The business question in plain words",
+            "type": "string"
+          },
+          "k": {
+            "default": 4,
+            "description": "How many tables to rank before join expansion",
+            "maximum": 9,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "question"
+        ]
+      },
+      "outputSchema": {
+        "properties": {
+          "tables": {
+            "description": "Best match first, plus tables needed to join them",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tables",
+          "note"
+        ],
+        "title": "TableMatches",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_policies",
+      "description": "Search the business-policy documents (metric definitions, fiscal calendar, returns,\nshipping SLAs, data governance...) and return the best passages with citations.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "description": "What rule or definition you need, e.g. 'net revenue definition'",
+            "type": "string"
+          },
+          "k": {
+            "default": 4,
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "outputSchema": {
+        "$defs": {
+          "Passage": {
+            "properties": {
+              "citation": {
+                "description": "doc_id > section; cite this when you use the passage",
+                "type": "string"
+              },
+              "doc_id": {
+                "type": "string"
+              },
+              "section": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "citation",
+              "doc_id",
+              "section",
+              "text"
+            ],
+            "title": "Passage",
+            "type": "object"
+          }
+        },
+        "properties": {
+          "passages": {
+            "items": {
+              "$ref": "#/$defs/Passage"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "passages"
+        ],
+        "title": "PolicyHits",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_query",
+      "description": "Run one read-only SELECT against the warehouse. The query passes the warehouse\nguard first: SELECT only, no file or network functions, no PII columns or whole-row\nreads, and a LIMIT is added if missing. Rejections explain why, so fix and retry.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "description": "One DuckDB SELECT statement",
+            "type": "string"
+          },
+          "max_rows": {
+            "default": 100,
+            "description": "Rows to return",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      },
+      "outputSchema": {
+        "properties": {
+          "sql_executed": {
+            "description": "The SQL actually run, after the guard added a LIMIT if needed",
+            "type": "string"
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rows": {
+            "items": {
+              "items": {},
+              "type": "array"
+            },
+            "type": "array"
+          },
+          "row_count": {
+            "type": "integer"
+          },
+          "truncated": {
+            "description": "True if more rows existed than were returned",
+            "type": "boolean"
+          },
+          "elapsed_ms": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "sql_executed",
+          "columns",
+          "rows",
+          "row_count",
+          "truncated",
+          "elapsed_ms"
+        ],
+        "title": "QueryResult",
+        "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "kai-rig",
+  "owner": {
+    "name": "Agyeya Negi (KaiGrindelwald)",
+    "url": "https://github.com/KaiGrindelwald"
+  },
+  "metadata": {
+    "description": "Personal Claude Code marketplace: guardrail hooks and subagents, two custom MCP servers (guarded warehouse analytics, arXiv reading), and skills with eval suites (analytics, paper triage, resume tailoring, slide decks)."
+  },
+  "plugins": [
+    {
+      "name": "kai-core",
+      "source": "./plugins/kai-core",
+      "description": "Guardrail + formatting + notification hooks, four subagents, curated MCP servers (GitHub, Notion, Hugging Face, Kaggle, Context7, Playwright)."
+    },
+    {
+      "name": "kai-data",
+      "source": "./plugins/kai-data",
+      "description": "warehouse-mcp (schema discovery, policy search, read-only SQL behind an AST guard and PII-hiding views, audit log) plus the warehouse-analyst skill, with evals."
+    },
+    {
+      "name": "kai-research",
+      "source": "./plugins/kai-research",
+      "description": "research-mcp (arXiv search, metadata, BibTeX, section-level PDF reading) plus the paper-triage skill, with evals."
+    },
+    {
+      "name": "kai-career",
+      "source": "./plugins/kai-career",
+      "description": "resume-tailor skill: requirement-to-evidence mapping, rewritten bullets and an honest gap list, with evals that fail on any invented skill or metric."
+    },
+    {
+      "name": "kai-slides",
+      "source": "./plugins/kai-slides",
+      "description": "slide-deck skill: outline first, then Marp (HTML/PDF/PPTX) or Beamer, a slide linter and an editable PowerPoint/Google Slides export, with evals."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+% Beamer starter (metropolis theme; in TeX Live and on Overleaf). Build: latexmk -pdf talk.tex
+\documentclass[aspectratio=169]{beamer}
+\usetheme{metropolis}
+\usepackage{booktabs}
+% \setbeameroption{show notes on second screen=right}   % presenter notes next to slides
+
+\title{Talk title: what this talk shows}
+\subtitle{Venue or event}
+\author{Agyeya Negi}
+\institute{IIIT Hyderabad}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{frame}{The problem, stated as a claim}
+  \begin{itemize}
+    \item Who has this problem, and what it costs them
+    \item What people do today, and where that breaks
+  \end{itemize}
+  \note{Why the audience should care; say the takeaway once.}
+\end{frame}
+
+\begin{frame}{The evidence: the headline result, with the number in the title}
+  \centering
+  \begin{tabular}{lrr}
+    \toprule
+    Setting & Baseline & Ours \\
+    \midrule
+    Main metric & value from source & value from source \\
+    \bottomrule
+  \end{tabular}
+  \note{What is compared, the number, why the comparison is fair.}
+\end{frame}
+
+\begin{frame}[standout]
+  Takeaway: the one sentence to remember
+\end{frame}
+\end{document}

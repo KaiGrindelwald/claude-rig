@@ -1,0 +1,69 @@
+# Move to .github/workflows/ci.yml before pushing (my file bridge can't write into .github/workflows).
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      evals:
+        description: "Also run the plugin eval suites (needs the ANTHROPIC_API_KEY secret; costs API credit)"
+        type: boolean
+        default: false
+
+jobs:
+  hooks:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest python-pptx
+      - run: pytest -q tests/
+
+  mcp-servers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        server: [plugins/kai-data/server, plugins/kai-research/server]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -e "${{ matrix.server }}[dev]"
+      - run: pytest -q
+        working-directory: ${{ matrix.server }}
+
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: |
+          cp plugins/kai-core/mcp.servers.json plugins/kai-core/.mcp.json
+          claude plugin validate .
+          for p in plugins/*/; do claude plugin validate "$p"; done
+
+  evals:
+    if: github.event_name == 'workflow_dispatch' && inputs.evals
+    needs: [mcp-servers, validate]
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: |
+          for p in kai-data kai-research kai-career kai-slides; do
+            claude plugin eval "plugins/$p" --trust-plugin --no-publish --threshold 0.8 \
+              --runs 3 --max-cost-usd 5 --json "eval-$p.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eval-results, path: "eval-*.json" }

@@ -1,0 +1,10 @@
+{
+  "name": "kai-core",
+  "description": "Guardrail, formatting and notification hooks; code-reviewer, debugger, test-writer and research-scout subagents; curated MCP servers.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Agyeya Negi",
+    "url": "https://github.com/KaiGrindelwald"
+  },
+  "license": "MIT"
+}

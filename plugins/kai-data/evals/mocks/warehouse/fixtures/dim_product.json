@@ -1,0 +1,97 @@
+{
+ "name": "dim_product",
+ "description": "Product catalog: devices, accessories and CarePlus service plans, with list price and unit cost.",
+ "rows": 33,
+ "columns": [
+  {
+   "name": "product_id",
+   "type": "INTEGER",
+   "description": "Product key",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "sku",
+   "type": "VARCHAR",
+   "description": "Stock keeping unit code",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "product_name",
+   "type": "VARCHAR",
+   "description": "Product name, e.g. 'Lumen Phone 17 Pro'",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "category",
+   "type": "VARCHAR",
+   "description": "'Phone', 'Laptop', 'Tablet', 'Wearable', 'Audio', 'Accessory' or 'Service' (CarePlus plans)",
+   "restricted": false,
+   "sample_values": [
+    "Accessory",
+    "Audio",
+    "Laptop",
+    "Phone",
+    "Service",
+    "Tablet",
+    "Wearable"
+   ]
+  },
+  {
+   "name": "product_family",
+   "type": "VARCHAR",
+   "description": "Family, e.g. 'Phone Pro', 'Book Air', 'Pulse Watch', 'CarePlus'",
+   "restricted": false,
+   "sample_values": [
+    "Book Air",
+    "Book Pro",
+    "Buds",
+    "Buds Pro",
+    "CarePlus",
+    "Cases",
+    "Input",
+    "Max",
+    "Phone",
+    "Phone Pro",
+    "Power",
+    "Pulse Watch",
+    "Pulse Watch Ultra",
+    "Slate",
+    "Slate Pro"
+   ]
+  },
+  {
+   "name": "launch_date",
+   "type": "DATE",
+   "description": "Launch date",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "discontinued_date",
+   "type": "DATE",
+   "description": "Date sales stopped; NULL if still sold",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "list_price_usd",
+   "type": "DOUBLE",
+   "description": "List price in USD",
+   "restricted": false,
+   "sample_values": null
+  },
+  {
+   "name": "unit_cost_usd",
+   "type": "DOUBLE",
+   "description": "Cost per unit in USD",
+   "restricted": false,
+   "sample_values": null
+  }
+ ],
+ "joins": [
+  "dim_product.product_id = fact_sales.product_id"
+ ]
+}
